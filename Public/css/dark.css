@@ -1,0 +1,284 @@
+/*
+ * Clearview Theme: dark mode
+ * ---------------------------------------------------------------
+ * Applies while <html> has the ct-dark class, which the theme's small head
+ * script sets before the page is drawn (no white flash). The choice
+ * (Light / Dark / Match my device) is kept in a cookie in each browser.
+ *
+ * theme.css reads its colours from variables, so most of the dark look is
+ * just these variables redefined. dark-base.css (generated) darkens
+ * FreeScout's own colours on pages the theme doesn't otherwise touch.
+ */
+
+:root {
+    /* Icons for the mode menu (Lucide, ISC licence) */
+    --ct-i-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' /%3E%3C/svg%3E");
+    --ct-i-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Ccircle cx='12' cy='12' r='4' /%3E%3Cpath d='M12 2v2' /%3E%3Cpath d='M12 20v2' /%3E%3Cpath d='m4.93 4.93 1.41 1.41' /%3E%3Cpath d='m17.66 17.66 1.41 1.41' /%3E%3Cpath d='M2 12h2' /%3E%3Cpath d='M20 12h2' /%3E%3Cpath d='m6.34 17.66-1.41 1.41' /%3E%3Cpath d='m19.07 4.93-1.41 1.41' /%3E%3C/svg%3E");
+    --ct-i-monitor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect width='20' height='14' x='2' y='3' rx='2' /%3E%3Cline x1='8' x2='16' y1='21' y2='21' /%3E%3Cline x1='12' x2='12' y1='17' y2='21' /%3E%3C/svg%3E");
+    --ct-i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M20 6 9 17l-5-5' /%3E%3C/svg%3E");
+}
+
+html.ct-dark {
+    color-scheme: dark;
+
+    --ct-accent:          #2563eb;   /* button fill: white text stays readable */
+    --ct-accent-hover:    #1d4ed8;
+    --ct-accent-text:     #bcd0ff;
+    --ct-accent-soft:     #1b2a4a;
+    --ct-accent-ring:     rgba(96, 165, 250, 0.35);
+    --ct-selection-bg:    #3d63c4;   /* selected text: clearly lighter than every surface */
+    --ct-selection-text:  #ffffff;
+    --ct-link:            #8ab4ff;
+    --ct-link-hover:      #b3ceff;
+
+    --ct-page-bg:         #0f1115;
+    --ct-surface:         #16181d;
+    --ct-surface-alt:     #1b1e24;
+    --ct-hover:           #22262e;
+    --ct-border:          #2a2e37;
+    --ct-border-strong:   #383d48;
+
+    --ct-text:            #e7e9ec;
+    --ct-text-soft:       #c5c9d0;
+    --ct-text-muted:      #959ba5;
+    --ct-icon:            #a8aeb8;
+
+    --ct-note-bg:         #262113;
+    --ct-note-border:     #b8892a;
+    --ct-reply-bg:        #151b29;
+
+    --ct-row-active:       #151d2e;
+    --ct-row-active-hover: #1a2439;
+    --ct-row-active-bar:   #5b8cff;
+
+    --ct-success:         #4ade80;
+    --ct-success-soft:    #13291c;
+
+    --ct-shadow-sm:       0 1px 2px rgba(0, 0, 0, 0.4);
+    --ct-shadow-pop:      0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+html.ct-dark,
+html.ct-dark body.ct-theme { background-color: var(--ct-page-bg); }
+
+/* Mid-switch: don't animate every colour at once */
+html.ct-switching *,
+html.ct-switching *::before,
+html.ct-switching *::after { transition: none !important; }
+
+/* ---- Fixed colours in theme.css ---------------------------------- */
+
+html.ct-dark .ct-theme .ct-avatar.c0 { background: #2a2e37; color: #cfd3da; }
+html.ct-dark .ct-theme .ct-avatar.c1 { background: #1c2b4d; color: #bcd0ff; }
+html.ct-dark .ct-theme .ct-avatar.c2 { background: #3a2417; color: #fdba8c; }
+html.ct-dark .ct-theme .ct-avatar.c3 { background: #15301f; color: #86efac; }
+html.ct-dark .ct-theme .ct-avatar.c4 { background: #2d1f45; color: #d8b4fe; }
+html.ct-dark .ct-theme .ct-avatar.c5 { background: #352b12; color: #fcd679; }
+
+html.ct-dark .ct-theme .table-conversations .conv-star.glyphicon-star { color: #fbbf24; }
+
+html.ct-dark .ct-theme #conv-status .btn-success,
+html.ct-dark .ct-theme #conv-status .btn-success.btn-light { border-color: rgba(74, 222, 128, 0.3); }
+html.ct-dark .ct-theme #conv-status .btn-success:hover,
+html.ct-dark .ct-theme #conv-status .btn-success.btn-light:hover { background-color: #183823; }
+
+/* ---- Pieces the generated file can't judge well ------------------- */
+
+/* Form fields */
+html.ct-dark .ct-theme .form-control,
+html.ct-dark .ct-theme .select2-container--default .select2-selection--single,
+html.ct-dark .ct-theme .select2-container--default .select2-selection--multiple {
+    background-color: var(--ct-page-bg);
+    color: var(--ct-text);
+}
+
+html.ct-dark .ct-theme .form-control[disabled],
+html.ct-dark .ct-theme .form-control[readonly],
+html.ct-dark .ct-theme fieldset[disabled] .form-control { background-color: var(--ct-surface-alt); color: var(--ct-text-muted); }
+
+html.ct-dark .ct-theme .form-control::placeholder { color: #6f7682; }
+
+html.ct-dark .ct-theme .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--ct-text); }
+html.ct-dark .ct-theme .select2-dropdown,
+html.ct-dark .ct-theme .select2-search--dropdown .select2-search__field { background-color: var(--ct-surface); color: var(--ct-text); }
+html.ct-dark .ct-theme .select2-container--default .select2-results__option[aria-selected=true] { background-color: var(--ct-hover); }
+html.ct-dark .ct-theme .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: var(--ct-hover);
+    border-color: var(--ct-border-strong);
+    color: var(--ct-text);
+}
+
+/* Menus, pop-ups, panels */
+html.ct-dark .ct-theme .dropdown-menu,
+html.ct-dark .ct-theme .popover,
+html.ct-dark .ct-theme .modal-content,
+html.ct-dark .ct-theme .panel,
+html.ct-dark .ct-theme .well,
+html.ct-dark .ct-theme .list-group-item {
+    background-color: var(--ct-surface);
+    border-color: var(--ct-border);
+    color: var(--ct-text);
+}
+
+html.ct-dark .ct-theme .modal-header,
+html.ct-dark .ct-theme .modal-footer,
+html.ct-dark .ct-theme .popover-title { background-color: transparent; border-color: var(--ct-border); }
+
+html.ct-dark .ct-theme .modal-backdrop.in { opacity: .65; }
+
+html.ct-dark .ct-theme .close { color: var(--ct-text); text-shadow: none; opacity: .6; }
+
+html.ct-dark .ct-theme .tooltip-inner { background-color: #383d48; color: var(--ct-text); }
+html.ct-dark .ct-theme .tooltip.top .tooltip-arrow { border-top-color: #383d48; }
+html.ct-dark .ct-theme .tooltip.bottom .tooltip-arrow { border-bottom-color: #383d48; }
+html.ct-dark .ct-theme .tooltip.left .tooltip-arrow { border-left-color: #383d48; }
+html.ct-dark .ct-theme .tooltip.right .tooltip-arrow { border-right-color: #383d48; }
+
+html.ct-dark .ct-theme .popover.top > .arrow:after { border-top-color: var(--ct-surface); }
+html.ct-dark .ct-theme .popover.bottom > .arrow:after { border-bottom-color: var(--ct-surface); }
+html.ct-dark .ct-theme .popover.left > .arrow:after { border-left-color: var(--ct-surface); }
+html.ct-dark .ct-theme .popover.right > .arrow:after { border-right-color: var(--ct-surface); }
+
+/* Tables outside the conversation list */
+html.ct-dark .ct-theme .table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--ct-surface-alt); }
+html.ct-dark .ct-theme .table-bordered,
+html.ct-dark .ct-theme .table-bordered > thead > tr > th,
+html.ct-dark .ct-theme .table-bordered > tbody > tr > td { border-color: var(--ct-border); }
+
+/* Alerts: tinted, readable */
+html.ct-dark .ct-theme .alert-success { background-color: #13291c; border-color: #1f4a30; color: #a7f3c0; }
+html.ct-dark .ct-theme .alert-info    { background-color: #12243a; border-color: #1e3a5f; color: #b9dcff; }
+html.ct-dark .ct-theme .alert-warning { background-color: #2b2310; border-color: #4d3d14; color: #fde68a; }
+html.ct-dark .ct-theme .alert-danger  { background-color: #2e1616; border-color: #522424; color: #fecaca; }
+html.ct-dark .ct-theme .alert a:where(:not(.btn)) { color: inherit; text-decoration: underline; }
+
+html.ct-dark .ct-theme .text-success { color: #4ade80; }
+html.ct-dark .ct-theme .text-danger  { color: #f87171; }
+html.ct-dark .ct-theme .text-warning { color: #fbbf24; }
+html.ct-dark .ct-theme .text-info    { color: #7cc4fa; }
+
+/* Bootstrap buttons that aren't primary/default */
+html.ct-dark .ct-theme .btn-success { background-color: #15803d; border-color: #15803d; color: #fff; }
+html.ct-dark .ct-theme .btn-danger  { background-color: #b91c1c; border-color: #b91c1c; color: #fff; }
+html.ct-dark .ct-theme .btn-warning { background-color: #b45309; border-color: #b45309; color: #fff; }
+html.ct-dark .ct-theme .btn-info    { background-color: #0369a1; border-color: #0369a1; color: #fff; }
+
+/* Code */
+html.ct-dark .ct-theme code { background-color: #2d1f2a; color: #f9a8d4; }
+html.ct-dark .ct-theme pre,
+html.ct-dark .ct-theme kbd:not(.ct-kbd) { background-color: var(--ct-surface-alt); border-color: var(--ct-border); color: var(--ct-text); }
+
+/* Images with transparent backgrounds (logos, signatures) were made for white */
+html.ct-dark .ct-theme .thread-content img:not(.ct-emoji),
+html.ct-dark .ct-theme .note-editable img { background-color: #fff; }
+
+/* ---- Conversation threads ------------------------------------------
+ * Plain messages follow dark mode. A message that brings its own colours
+ * (most HTML newsletters, some signatures) would turn unreadable on dark,
+ * so the script marks it .ct-paper and it's shown on a light card instead,
+ * exactly as the sender styled it. Same for the reply editor once pasted
+ * content carries colours.
+ */
+html.ct-dark .ct-theme .ct-paper {
+    color-scheme: light;
+
+    --ct-text:            #111827;
+    --ct-text-soft:       #374151;
+    --ct-text-muted:      #6b7280;
+    --ct-link:            #1d4ed8;
+    --ct-link-hover:      #1e40af;
+    --ct-border:          #e3e6ec;
+
+    background-color: #f7f7f5;
+    border-radius: var(--ct-radius);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    color: var(--ct-text-soft);
+}
+
+html.ct-dark .ct-theme .thread-content.ct-paper { padding: 14px 18px; }
+
+/* Selected text on the light card uses the light-mode colours */
+html.ct-dark .ct-theme .ct-paper::selection,
+html.ct-dark .ct-theme .ct-paper ::selection {
+    background-color: #bcd0fb;
+    color: #0b1220;
+}
+
+html.ct-dark .ct-theme .ct-paper a:where(:not(.btn)) { color: var(--ct-link); }
+html.ct-dark .ct-theme .ct-paper blockquote { border-left-color: #d6d9de; color: #4b5563; }
+html.ct-dark .ct-theme .ct-paper hr { border-top-color: #dcdfe4; }
+html.ct-dark .ct-theme .ct-paper pre,
+html.ct-dark .ct-theme .ct-paper code { background-color: #eef0f3; color: #1f2937; }
+html.ct-dark .ct-theme .ct-paper table,
+html.ct-dark .ct-theme .ct-paper td,
+html.ct-dark .ct-theme .ct-paper th { border-color: #dcdfe4; }
+
+/* Reply editor */
+html.ct-dark .ct-theme .note-editor.note-frame,
+html.ct-dark .ct-theme .note-editor .note-editing-area,
+html.ct-dark .ct-theme .note-editor .note-editing-area .note-editable { background-color: var(--ct-surface); color: var(--ct-text); }
+
+html.ct-dark .ct-theme .note-editor .note-editing-area .note-editable.ct-paper { background-color: #f7f7f5; color: #111827; }
+
+html.ct-dark .ct-theme .note-editor .note-statusbar { background-color: var(--ct-surface-alt); border-top-color: var(--ct-border); }
+html.ct-dark .ct-theme .note-toolbar .note-btn,
+html.ct-dark .ct-theme .note-toolbar .btn-default {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--ct-text-soft);
+}
+html.ct-dark .ct-theme .note-toolbar .note-btn:hover,
+html.ct-dark .ct-theme .note-toolbar .note-btn.active { background-color: var(--ct-hover); color: var(--ct-text); }
+html.ct-dark .ct-theme .note-placeholder { color: #6f7682; }
+html.ct-dark .ct-theme .note-popover .popover-content,
+html.ct-dark .ct-theme .note-dropdown-menu { background-color: var(--ct-surface); color: var(--ct-text); }
+
+/* ---- The Light / Dark / Match device menu ------------------------- */
+
+.ct-theme .ct-mode-menu .ct-mode-choice { align-items: center; display: flex; gap: 10px; }
+.ct-theme .ct-mode-menu .ct-mode-tick { margin-left: auto; visibility: hidden; color: var(--ct-link); }
+.ct-theme .ct-mode-menu .ct-mode-choice[aria-checked="true"] .ct-mode-tick { visibility: visible; }
+.ct-theme .ct-mode-menu { min-width: 200px; }
+.ct-theme .ct-mode-toggle .ct-mode-icon {
+    background-color: currentColor;
+    display: inline-block;
+    height: 19px;
+    vertical-align: -4px;
+    width: 19px;
+}
+.ct-theme .ct-mode-icon.ct-i-moon,
+.ct-theme .ct-mode-menu .ct-i-moon { -webkit-mask: var(--ct-i-moon) center / contain no-repeat; mask: var(--ct-i-moon) center / contain no-repeat; }
+.ct-theme .ct-mode-icon.ct-i-sun,
+.ct-theme .ct-mode-menu .ct-i-sun { -webkit-mask: var(--ct-i-sun) center / contain no-repeat; mask: var(--ct-i-sun) center / contain no-repeat; }
+.ct-theme .ct-mode-icon.ct-i-monitor,
+.ct-theme .ct-mode-menu .ct-i-monitor { -webkit-mask: var(--ct-i-monitor) center / contain no-repeat; mask: var(--ct-i-monitor) center / contain no-repeat; }
+.ct-theme .ct-mode-menu .ct-mode-choice i:first-child {
+    background-color: currentColor;
+    display: inline-block;
+    flex: 0 0 16px;
+    height: 16px;
+    opacity: .75;
+    width: 16px;
+}
+.ct-theme .ct-mode-tick {
+    background-color: currentColor;
+    flex: 0 0 16px;
+    height: 16px;
+    width: 16px;
+    -webkit-mask: var(--ct-i-check) center / contain no-repeat;
+            mask: var(--ct-i-check) center / contain no-repeat;
+}
+
+/* Phones: the menu sits in the collapsed nav, so show the choices inline */
+@media (max-width: 767px) {
+    .ct-theme .ct-mode-toggle .ct-mode-label { display: inline; margin-left: 8px; }
+    .ct-theme .navbar-default .navbar-nav > li > a.ct-mode-toggle { font-size: 15px; }
+    .ct-theme .ct-mode-toggle .ct-mode-icon { height: 17px; width: 17px; }
+}
+@media (min-width: 768px) {
+    .ct-theme .ct-mode-toggle .ct-mode-label { display: none; }
+}
+
+html.ct-dark .ct-theme .label-success { background-color: #15803d; }
+html.ct-dark .ct-theme #conv-layout-customer { box-shadow: none; }

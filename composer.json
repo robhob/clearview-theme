@@ -1,0 +1,16 @@
+{
+    "name": "swiftdevworks/clearviewtheme",
+    "description": "Clearview Theme: a clean, modern look for FreeScout, with dark mode",
+    "license": "AGPL-3.0-only",
+    "authors": [
+        {
+            "name": "Swift Dev Works",
+            "homepage": "https://swiftdevworks.co.uk"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\ClearviewTheme\\": ""
+        }
+    }
+}

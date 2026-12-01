@@ -1,0 +1,1351 @@
+/*
+ * Clearview Theme for FreeScout — "Clean"
+ * ---------------------------------------------------------------
+ * To restyle, change the variables in :root below. Everything else
+ * reads from them. Dark mode redefines them in dark.css.
+ *
+ * Every rule is scoped to body.ct-theme, which the module only adds
+ * while the theme is on. Something looks broken? Add ?notheme=1 to the
+ * address to switch the theme off in your browser; ?notheme=0 turns it back on.
+ *
+ * Built against FreeScout 1.8.253.
+ */
+
+:root {
+    /* Brand accent: buttons, links, selected items */
+    --ct-accent:          #1d4ed8;
+    --ct-accent-hover:    #1e40af;
+    --ct-accent-text:     #1e3a8a;   /* text on soft accent backgrounds */
+    --ct-accent-soft:     #e8eefc;   /* selected folder, active nav item */
+    --ct-accent-ring:     rgba(29, 78, 216, 0.18);
+    --ct-selection-bg:    #bcd0fb;   /* selected text */
+    --ct-selection-text:  #0b1220;
+    --ct-link:            #1d4ed8;   /* link and icon-hover text */
+    --ct-link-hover:      #1e40af;
+
+    /* Surfaces */
+    --ct-page-bg:         #f8f9fb;   /* behind the list and cards */
+    --ct-surface:         #ffffff;   /* top bar, sidebar, cards */
+    --ct-surface-alt:     #f8f9fb;   /* table header and footer rows */
+    --ct-hover:           #f3f5f8;
+    --ct-border:          #e3e6ec;
+    --ct-border-strong:   #d3d8e0;
+
+    /* Text */
+    --ct-text:            #111827;
+    --ct-text-soft:       #374151;
+    --ct-text-muted:      #6b7280;
+    --ct-icon:            #4b5563;
+
+    /* Thread tints in a conversation */
+    --ct-note-bg:         #fffbeb;
+    --ct-note-border:     #f2c14e;
+    --ct-reply-bg:        #f6f8fe;
+
+    /* Conversation lists: rows waiting for your reply (status Active) */
+    --ct-row-active:       #f3f6fe;
+    --ct-row-active-hover: #e9eefc;
+    --ct-row-active-bar:   #1d4ed8;
+
+    /* Status */
+    --ct-success:         #15803d;
+    --ct-success-soft:    #e8f6ed;
+
+    /* Shape and type (regular/medium weights; semibold only for headings) */
+    --ct-radius-sm:       6px;
+    --ct-radius:          8px;
+    --ct-radius-lg:       12px;
+    --ct-shadow-sm:       0 1px 2px rgba(16, 24, 40, 0.05);
+    --ct-shadow-pop:      0 12px 32px rgba(16, 24, 40, 0.14), 0 2px 6px rgba(16, 24, 40, 0.06);
+    --ct-font:            "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --ct-font-mono:       "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --ct-weight-body:     400;
+    --ct-weight-medium:   500;
+    --ct-weight-strong:   600;
+}
+
+/* =================================================================
+   Base
+   ================================================================= */
+
+.ct-theme,
+body.ct-theme.user-is-guest {
+    background-color: var(--ct-page-bg);
+    color: var(--ct-text);
+    font-family: var(--ct-font);
+    font-weight: var(--ct-weight-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ct-theme h1, .ct-theme h2, .ct-theme h3,
+.ct-theme h4, .ct-theme h5, .ct-theme h6 {
+    color: var(--ct-text);
+    font-family: var(--ct-font);
+    font-weight: var(--ct-weight-strong);
+    letter-spacing: -0.01em;
+}
+
+.ct-theme b,
+.ct-theme strong {
+    font-weight: var(--ct-weight-strong);
+}
+
+/* Links. :where() keeps these weak, so FreeScout's own link colours
+   (grey menu links etc.) and button colours still win. */
+.ct-theme a:where(:not(.btn)) { color: var(--ct-link); }
+.ct-theme a:where(:not(.btn)):hover,
+.ct-theme a:where(:not(.btn)):focus { color: var(--ct-link-hover); }
+
+.ct-theme a.btn-primary,
+.ct-theme a.btn-primary:hover,
+.ct-theme a.btn-primary:focus { color: #fff; }
+
+.ct-theme .text-help,
+.ct-theme .help-block,
+.ct-theme .text-muted { color: var(--ct-text-muted); }
+
+.ct-theme .footer,
+.ct-theme .footer a { color: var(--ct-text-muted); }
+
+.ct-theme ::selection {
+    background-color: var(--ct-selection-bg);
+    color: var(--ct-selection-text);
+}
+
+/* Chevron instead of Bootstrap's triangle caret */
+.ct-theme .caret {
+    border: 0;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    position: relative;
+    top: -1px;
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: .7;
+}
+
+/* FreeScout pins the caret in toolbar buttons for its tiny triangle; re-centre it */
+.ct-theme .conv-info .btn-group button.conv-info-val .caret {
+    margin-left: 0;
+    top: calc(50% - 7px);
+}
+
+/* =================================================================
+   Top bar
+   ================================================================= */
+
+.ct-theme .navbar-default {
+    background-color: var(--ct-surface);
+    border: 0;
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-theme .navbar-default .navbar-brand {
+    align-items: center;
+    color: var(--ct-text);
+    display: flex;
+    gap: 10px;
+    padding: 9px 18px 9px 16px;
+}
+
+.ct-theme .navbar-default .navbar-brand:hover,
+.ct-theme .navbar-default .navbar-brand:focus,
+.ct-theme .navbar-default .navbar-brand.active {
+    background-color: transparent;
+}
+
+/* FreeScout's logo is white, so it sits on an accent-coloured tile */
+.ct-theme .navbar-brand img {
+    background-color: var(--ct-accent);
+    border-radius: var(--ct-radius);
+    box-sizing: border-box;
+    height: 32px !important;
+    padding: 6px;
+    width: auto;
+}
+
+.ct-theme .ct-brand-name {
+    color: var(--ct-text);
+    font-size: 16px;
+    font-weight: var(--ct-weight-strong);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.ct-theme .navbar-brand i { color: var(--ct-icon); }
+
+/* Nav items as pills */
+.ct-theme .navbar-default .navbar-nav > li > a {
+    border-radius: var(--ct-radius);
+    color: var(--ct-text-soft);
+    font-size: 15px;
+    font-weight: var(--ct-weight-medium);
+    transition: color .15s ease, background-color .15s ease;
+}
+
+@media (min-width: 768px) {
+    .ct-theme .navbar-default .navbar-nav > li > a {
+        line-height: 20px;
+        margin: 8px 2px;
+        padding: 7px 12px;
+    }
+
+    .ct-theme .navbar-default .navbar-nav > li > a.dropdown-toggle-icon {
+        padding: 7px 10px;
+    }
+}
+
+.ct-theme .navbar-default .navbar-nav > li > a:hover,
+.ct-theme .navbar-default .navbar-nav > li > a:focus,
+.ct-theme .navbar-default .navbar-nav > .open > a,
+.ct-theme .navbar-default .navbar-nav > .open > a:hover,
+.ct-theme .navbar-default .navbar-nav > .open > a:focus {
+    background-color: var(--ct-hover);
+    color: var(--ct-text);
+}
+
+.ct-theme .navbar-default .navbar-nav > .active > a,
+.ct-theme .navbar-default .navbar-nav > .active > a:hover,
+.ct-theme .navbar-default .navbar-nav > .active > a:focus {
+    background-color: var(--ct-accent-soft);
+    color: var(--ct-accent-text);
+}
+
+.ct-theme .navbar-nav .dropdown-toggle:hover { color: var(--ct-text); }
+
+.ct-theme .navbar-default .navbar-nav > li > a.dropdown-toggle-icon {
+    color: var(--ct-icon);
+    font-size: 19px;
+}
+
+/* On phones FreeScout moves the bell into the header with white styling */
+.ct-theme .navbar-header .web-notifications > a,
+.ct-theme .navbar-header .web-notifications > a:hover,
+.ct-theme .navbar-header .web-notifications > a:focus {
+    background-color: transparent;
+    color: var(--ct-icon);
+}
+
+.ct-theme .navbar-nav .photo-sm {
+    box-shadow: 0 0 0 1px var(--ct-border);
+}
+
+.ct-theme .navbar-default .navbar-toggle .icon-bar,
+.ct-theme .navbar-default .navbar-toggle.collapsed .icon-bar,
+.ct-theme .navbar-default .navbar-toggle.collapsed:hover .icon-bar {
+    background-color: var(--ct-icon);
+}
+
+/* Search box in the top bar (added by the theme's script; desktop only) */
+.ct-theme .ct-search-item { display: none; }
+
+@media (min-width: 992px) {
+    .ct-theme .ct-search-item {
+        display: block;
+        position: relative;
+    }
+
+    .ct-theme.ct-has-search .ct-search-legacy { display: none; }
+}
+
+.ct-theme .ct-search {
+    align-items: center;
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-border-strong);
+    border-radius: var(--ct-radius);
+    box-shadow: var(--ct-shadow-sm);
+    display: flex;
+    gap: 8px;
+    height: 36px;
+    margin: 7px 14px 0 0;
+    padding: 0 6px 0 11px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    width: 320px;
+}
+
+.ct-theme .ct-search:focus-within {
+    border-color: var(--ct-accent);
+    box-shadow: 0 0 0 3px var(--ct-accent-ring);
+}
+
+.ct-theme .ct-search .glyphicon {
+    color: var(--ct-text-muted);
+    font-size: 16px;
+    top: 0;
+}
+
+.ct-theme .ct-search input {
+    background: transparent;
+    border: 0;
+    color: var(--ct-text);
+    flex: 1;
+    font-size: 14px;
+    min-width: 0;
+    outline: none;
+    padding: 0;
+}
+
+.ct-theme .ct-search input::placeholder { color: var(--ct-text-muted); }
+.ct-theme .ct-search input::-webkit-search-cancel-button { display: none; }
+
+.ct-theme .ct-kbd {
+    background: var(--ct-surface-alt);
+    border: 1px solid var(--ct-border);
+    border-radius: 5px;
+    box-shadow: none;
+    color: var(--ct-text-muted);
+    font-family: var(--ct-font-mono);
+    font-size: 11px;
+    padding: 2px 6px;
+}
+
+/* Quick links ("My open conversations"...) shown under the search box */
+.ct-theme .ct-search-menu {
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+    border-radius: var(--ct-radius-lg);
+    box-shadow: var(--ct-shadow-pop);
+    display: none;
+    left: 0;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 6px;
+    position: absolute;
+    right: 14px;
+    top: 100%;
+    z-index: 1000;
+}
+
+.ct-theme .ct-search-item:focus-within .ct-search-menu,
+.ct-theme .ct-search-menu:hover { display: block; }
+
+.ct-theme .ct-search-menu a {
+    border-radius: var(--ct-radius-sm);
+    color: var(--ct-text-soft);
+    display: block;
+    padding: 7px 10px;
+}
+
+.ct-theme .ct-search-menu a:hover,
+.ct-theme .ct-search-menu a:focus {
+    background: var(--ct-hover);
+    color: var(--ct-text);
+    text-decoration: none;
+}
+
+.ct-theme .ct-search-menu .glyphicon {
+    color: var(--ct-text-muted);
+    margin-right: 6px;
+}
+
+/* =================================================================
+   Dropdown menus
+   ================================================================= */
+
+.ct-theme .dropdown-menu {
+    border: 1px solid var(--ct-border);
+    border-radius: var(--ct-radius-lg);
+    box-shadow: var(--ct-shadow-pop);
+    padding: 6px;
+}
+
+.ct-theme .dropdown-menu > li > a {
+    border-radius: var(--ct-radius-sm);
+    color: var(--ct-text-soft);
+    padding: 7px 12px;
+}
+
+.ct-theme .dropdown-menu > li > a:hover,
+.ct-theme .dropdown-menu > li > a:focus {
+    background-color: var(--ct-hover);
+    color: var(--ct-text);
+}
+
+.ct-theme .dropdown-menu > .active > a,
+.ct-theme .dropdown-menu > .active > a:hover,
+.ct-theme .dropdown-menu > .active > a:focus {
+    background-color: var(--ct-accent-soft);
+    color: var(--ct-accent-text);
+}
+
+.ct-theme .dropdown-menu .divider {
+    background-color: var(--ct-border);
+    margin: 6px -6px;
+}
+
+.ct-theme .dropdown-header {
+    color: var(--ct-text-muted);
+    font-size: 12px !important;
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .dropdown-menu.with-icons .glyphicon,
+.ct-theme .dash-card-footer .dropdown-menu .glyphicon,
+.ct-theme .sidebar-buttons .dropdown-menu .glyphicon {
+    color: var(--ct-text-muted);
+}
+
+/* =================================================================
+   Buttons and form controls
+   ================================================================= */
+
+.ct-theme .btn {
+    border-radius: var(--ct-radius);
+    font-weight: var(--ct-weight-medium);
+    transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease;
+}
+
+.ct-theme .btn-primary {
+    background-color: var(--ct-accent);
+    border-color: var(--ct-accent);
+    box-shadow: var(--ct-shadow-sm);
+}
+
+.ct-theme .btn-primary:hover,
+.ct-theme .btn-primary:focus,
+.ct-theme .btn-primary.focus,
+.ct-theme .btn-primary:active,
+.ct-theme .btn-primary.active,
+.ct-theme .btn-primary:active:hover,
+.ct-theme .btn-primary:active:focus,
+.ct-theme .open > .dropdown-toggle.btn-primary,
+.ct-theme .open > .dropdown-toggle.btn-primary:hover,
+.ct-theme .open > .dropdown-toggle.btn-primary:focus {
+    background-color: var(--ct-accent-hover);
+    border-color: var(--ct-accent-hover);
+    color: #fff;
+}
+
+.ct-theme .btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--ct-accent-ring);
+    outline: none;
+}
+
+.ct-theme .btn-default {
+    background-color: var(--ct-surface);
+    border-color: var(--ct-border-strong);
+    box-shadow: var(--ct-shadow-sm);
+    color: var(--ct-text-soft);
+}
+
+.ct-theme .btn-default:hover,
+.ct-theme .btn-default:focus,
+.ct-theme .btn-default:active,
+.ct-theme .open > .dropdown-toggle.btn-default {
+    background-color: var(--ct-hover);
+    border-color: var(--ct-border-strong);
+    color: var(--ct-text);
+}
+
+.ct-theme .btn-link { color: var(--ct-link); }
+
+.ct-theme .btn-group > .btn:first-child:not(:last-child):not(.dropdown-toggle) {
+    border-bottom-left-radius: var(--ct-radius);
+    border-top-left-radius: var(--ct-radius);
+}
+
+.ct-theme .btn-group > .btn:last-child:not(:first-child),
+.ct-theme .btn-group > .dropdown-toggle:not(:first-child) {
+    border-bottom-right-radius: var(--ct-radius);
+    border-top-right-radius: var(--ct-radius);
+}
+
+.ct-theme .btn-trans:hover,
+.ct-theme .btn-trans:focus,
+.ct-theme .btn-text,
+.ct-theme .link-grey-blue:hover { color: var(--ct-link) !important; }
+
+.ct-theme .btn-text:hover,
+.ct-theme .btn-text:focus { color: var(--ct-link-hover) !important; }
+
+.ct-theme .btn-bordered {
+    border-color: var(--ct-accent);
+    color: var(--ct-link);
+}
+
+.ct-theme .btn-bordered:hover,
+.ct-theme .btn-bordered:focus {
+    background-color: var(--ct-accent);
+    border-color: var(--ct-accent);
+    color: #fff;
+}
+
+.ct-theme .form-control {
+    border-color: var(--ct-border-strong);
+    border-radius: var(--ct-radius);
+    box-shadow: var(--ct-shadow-sm);
+    color: var(--ct-text);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.ct-theme .form-control:focus {
+    border-color: var(--ct-accent);
+    box-shadow: 0 0 0 3px var(--ct-accent-ring);
+}
+
+.ct-theme .input-group .form-control:first-child {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.ct-theme .input-group .form-control:last-child {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+}
+
+.ct-theme .input-group-addon {
+    background-color: var(--ct-surface-alt);
+    border-color: var(--ct-border-strong);
+    color: var(--ct-text-muted);
+}
+
+.ct-theme .control-label {
+    color: var(--ct-text-soft);
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme input[type="checkbox"],
+.ct-theme input[type="radio"] { accent-color: var(--ct-accent); }
+
+/* FreeScout's custom checkboxes and radios */
+.ct-theme .magic-checkbox + label:before,
+.ct-theme .magic-radio + label:before {
+    border-color: var(--ct-border-strong);
+}
+
+.ct-theme .magic-checkbox + label:before { border-radius: 5px; }
+
+.ct-theme .magic-checkbox:checked + label:before {
+    background: var(--ct-accent);
+    border-color: var(--ct-accent);
+}
+
+.ct-theme .magic-radio:checked + label:before { border-color: var(--ct-accent); }
+.ct-theme .magic-radio + label:after { background: var(--ct-accent); }
+
+/* On/off switches */
+.ct-theme .onoffswitch-checkbox:checked + .onoffswitch-label { background-color: var(--ct-accent); }
+
+.ct-theme .onoffswitch-checkbox:checked + .onoffswitch-label,
+.ct-theme .onoffswitch-checkbox:checked + .onoffswitch-label:before { border-color: var(--ct-accent); }
+
+/* Select2 pickers */
+.ct-theme .select2-container--default .select2-selection--single,
+.ct-theme .select2-container--default .select2-selection--multiple {
+    border-color: var(--ct-border-strong);
+    border-radius: var(--ct-radius);
+}
+
+.ct-theme .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: var(--ct-accent);
+}
+
+.ct-theme .select2-dropdown {
+    border-color: var(--ct-border);
+    border-radius: var(--ct-radius);
+    box-shadow: var(--ct-shadow-pop);
+}
+
+/* =================================================================
+   Panels, headings, alerts, badges
+   ================================================================= */
+
+.ct-theme .panel {
+    border-color: var(--ct-border);
+    border-radius: var(--ct-radius-lg);
+    box-shadow: var(--ct-shadow-sm);
+}
+
+.ct-theme .panel-default > .panel-heading {
+    background-color: var(--ct-surface-alt);
+    border-color: var(--ct-border);
+    border-top-left-radius: var(--ct-radius-lg);
+    border-top-right-radius: var(--ct-radius-lg);
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .main-heading,
+.ct-theme .section-heading {
+    background-color: var(--ct-surface);
+    border-bottom: 1px solid var(--ct-border);
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-strong);
+}
+
+.ct-theme .subheader {
+    background-color: var(--ct-surface-alt);
+    border: 1px solid var(--ct-border);
+    border-radius: var(--ct-radius);
+    color: var(--ct-text);
+}
+
+.ct-theme .alert { border-radius: var(--ct-radius); }
+.ct-theme .alert-info.alert-striped { box-shadow: inset 4px 0 0 0 var(--ct-accent); }
+
+.ct-theme .label {
+    border-radius: 999px;
+    font-weight: var(--ct-weight-medium);
+    padding: .25em .7em;
+}
+
+.ct-theme .label-primary,
+.ct-theme .badge-primary { background-color: var(--ct-accent); }
+
+.ct-theme .link-blue,
+.ct-theme .link-blue:hover,
+.ct-theme .link-blue:focus,
+.ct-theme .text-link,
+.ct-theme .text-link:focus { color: var(--ct-link) !important; }
+
+.ct-theme .block-help a:hover,
+.ct-theme .text-help a:hover,
+.ct-theme .link-active { color: var(--ct-link-hover); }
+
+/* Tags and priority labels: rounder and lighter. Tags that carry their own
+   colour (style="...") keep it; plain ones become a soft grey pill. */
+.ct-theme .fs-tag {
+    border-radius: var(--ct-radius-sm);
+    font-size: 12px;
+    font-weight: var(--ct-weight-medium);
+    line-height: 16px;
+    margin-right: 6px;
+    padding: 2px 8px;
+}
+
+.ct-theme .fs-tag:not([style]) {
+    background: var(--ct-accent-soft);
+}
+
+.ct-theme .fs-tag:not([style]) .fs-tag-name,
+.ct-theme .fs-tag:not([style]) a {
+    color: var(--ct-accent-text) !important;
+}
+
+/* Pagination */
+.ct-theme .pagination > li > a,
+.ct-theme .pagination > li > span {
+    border-color: var(--ct-border);
+    color: var(--ct-text-soft);
+}
+
+.ct-theme .pagination > li:first-child > a,
+.ct-theme .pagination > li:first-child > span {
+    border-bottom-left-radius: var(--ct-radius);
+    border-top-left-radius: var(--ct-radius);
+}
+
+.ct-theme .pagination > li:last-child > a,
+.ct-theme .pagination > li:last-child > span {
+    border-bottom-right-radius: var(--ct-radius);
+    border-top-right-radius: var(--ct-radius);
+}
+
+.ct-theme .pagination > .active > a,
+.ct-theme .pagination > .active > span,
+.ct-theme .pagination > .active > a:hover,
+.ct-theme .pagination > .active > span:hover {
+    background-color: var(--ct-accent);
+    border-color: var(--ct-accent);
+    color: #fff;
+}
+
+/* Tables elsewhere (users, settings, modules) */
+.ct-theme .table > thead > tr > th {
+    border-bottom-color: var(--ct-border);
+    color: var(--ct-text-muted);
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .table > tbody > tr > td,
+.ct-theme .table > tbody > tr > th { border-top-color: var(--ct-border); }
+
+.ct-theme .table-hover > tbody > tr:hover { background-color: var(--ct-hover); }
+
+/* =================================================================
+   Login page
+   ================================================================= */
+
+.ct-theme.user-is-guest .panel {
+    border: 1px solid var(--ct-border);
+    box-shadow: var(--ct-shadow-pop);
+}
+
+.ct-theme.user-is-guest .panel-heading {
+    background: transparent;
+    border-bottom: 0;
+    font-size: 18px;
+    padding-top: 24px;
+}
+
+.ct-theme.user-is-guest .panel-body { padding: 8px 28px 28px; }
+
+/* =================================================================
+   Layout: sidebar + content
+   ================================================================= */
+
+.ct-theme .layout-2col { background-color: var(--ct-page-bg); }
+
+.ct-theme .sidebar-2col {
+    background-color: var(--ct-surface);
+    border-right: 1px solid var(--ct-border);
+}
+
+.ct-theme .content-2col {
+    background-color: var(--ct-page-bg);
+    border-bottom: 0;
+    border-left: 0;
+}
+
+@media (min-width: 992px) {
+    /* Sidebar as a column so the buttons can sit at the bottom */
+    .ct-theme .sidebar-2col {
+        display: flex;
+        flex-direction: column;
+        width: 280px;
+    }
+
+    /* Keep FreeScout's own small sidebar buttons (e.g. "Open Mailbox")
+       at their natural size instead of stretching across the column */
+    .ct-theme .sidebar-2col > a:not(.ct-new-conv),
+    .ct-theme .sidebar-2col > button { align-self: flex-start; }
+}
+
+.ct-theme .sidebar-title {
+    color: var(--ct-text);
+    font-size: 17px;
+    font-weight: var(--ct-weight-strong);
+    letter-spacing: -0.01em;
+    margin: 22px 20px 2px;
+}
+
+.ct-theme .sidebar-title-email {
+    color: var(--ct-text-muted);
+    font-size: 13px;
+    font-weight: var(--ct-weight-body);
+    letter-spacing: 0;
+}
+
+/* "New Conversation" (moved here from the bottom buttons by the script) */
+.ct-theme .ct-new-conv {
+    align-items: center;
+    display: flex;
+    font-size: 15px;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 16px 6px;
+    padding: 10px 14px;
+}
+
+.ct-theme .ct-new-conv .glyphicon {
+    font-size: 17px;
+    top: 0;
+}
+
+/* Desktop: the big button replaces FreeScout's small one.
+   Phones: FreeScout's small one stays in its mobile header instead. */
+.ct-theme .ct-new-conv { display: none; }
+
+@media (min-width: 992px) {
+    .ct-theme .ct-new-conv { display: flex; }
+    .ct-theme .sidebar-buttons a.ct-moved { display: none; }
+}
+
+/* Folder list */
+.ct-theme .sidebar-menu:not(.chats) { padding: 10px 16px 0; }
+
+.ct-theme .sidebar-menu:not(.chats) > li {
+    border-radius: var(--ct-radius);
+    margin-bottom: 2px;
+}
+
+.ct-theme .sidebar-menu:not(.chats) > li:hover { background-color: var(--ct-hover); }
+
+.ct-theme .sidebar-menu:not(.chats) > li > a {
+    border-radius: var(--ct-radius);
+    color: var(--ct-text-soft);
+    font-size: 15px;
+    font-weight: var(--ct-weight-body);
+    height: 42px;
+    line-height: 20px;
+    padding: 11px 12px 11px 44px;
+}
+
+.ct-theme .sidebar-menu:not(.chats) > li > a.no-active { color: var(--ct-text-soft); }
+
+.ct-theme .sidebar-menu:not(.chats) .glyphicon {
+    color: var(--ct-icon);
+    font-size: 18px;
+    left: 13px;
+    top: 12px;
+}
+
+.ct-theme .sidebar-menu:not(.chats) > li.active,
+.ct-theme .sidebar-menu:not(.chats) > li.active:hover { background-color: var(--ct-accent-soft); }
+
+.ct-theme .sidebar-menu:not(.chats) .active a,
+.ct-theme .sidebar-menu:not(.chats) .active .glyphicon {
+    background-color: transparent;
+    color: var(--ct-accent-text) !important;
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .sidebar-menu:not(.chats) > li.menu-link > a { color: var(--ct-link); }
+
+.ct-theme .sidebar-menu:not(.chats) > li.menu-link > a:hover,
+.ct-theme .sidebar-menu:not(.chats) > li.menu-link > a:focus { color: var(--ct-link-hover); }
+
+.ct-theme .sidebar-menu-toggle.active {
+    background: var(--ct-accent);
+    border-color: var(--ct-accent);
+}
+
+/* Folder counts as small round badges */
+.ct-theme .sidebar-menu:not(.chats) .active-count {
+    align-items: center;
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-border-strong);
+    border-radius: 999px;
+    color: var(--ct-text-soft);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: var(--ct-weight-medium);
+    height: 22px;
+    justify-content: center;
+    margin-top: -1px;
+    min-width: 22px;
+    padding: 0 6px;
+}
+
+/* Bottom buttons (Settings). Desktop only: on phones FreeScout puts these
+   in its own header, and they keep FreeScout's compact look there. */
+.ct-theme .ct-btn-label { display: none; }
+
+@media (min-width: 992px) {
+    .ct-theme .sidebar-buttons {
+        background: var(--ct-surface);
+        border-top: 1px solid var(--ct-border);
+        bottom: 0;
+        margin: auto 0 0;
+        padding: 14px 16px;
+        position: sticky;
+        width: auto;
+        z-index: 3;
+    }
+
+    .ct-theme .sidebar-buttons .btn,
+    .ct-theme .sidebar-buttons .btn-group .btn {
+        align-items: center;
+        background-color: var(--ct-surface);
+        border: 1px solid var(--ct-border-strong);
+        border-radius: var(--ct-radius) !important;
+        box-shadow: var(--ct-shadow-sm);
+        color: var(--ct-text-soft);
+        display: inline-flex;
+        font-size: 14px;
+        gap: 6px;
+        justify-content: center;
+        padding: 8px 12px;
+    }
+
+    .ct-theme .sidebar-buttons .btn:hover { background-color: var(--ct-hover); }
+
+    .ct-theme .sidebar-buttons .btn .glyphicon {
+        color: var(--ct-icon);
+        font-size: 16px;
+        top: 0;
+    }
+
+    /* The buttons sit at the bottom of the screen, so their menus open upwards */
+    .ct-theme .sidebar-buttons .dropdown-menu {
+        bottom: 100%;
+        margin-bottom: 6px;
+        margin-top: 0;
+        top: auto;
+    }
+
+    .ct-theme .sidebar-buttons .ct-btn-label { display: inline; }
+    .ct-theme .sidebar-buttons .ct-btn-label ~ .caret { display: none; }
+}
+
+/* =================================================================
+   Folder view: page heading + conversation list as a card
+   ================================================================= */
+
+/* Desktop only: on phones FreeScout already shows "Unassigned (3)" in its header */
+.ct-theme .ct-page-head {
+    align-items: baseline;
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0 0 18px;
+}
+
+.ct-theme .ct-page-head h1 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.ct-theme .ct-page-count {
+    color: var(--ct-text-muted);
+    font-size: 14px;
+}
+
+.ct-theme .table.table-conversations thead,
+.ct-theme .table-conversations thead { background-color: var(--ct-surface-alt); }
+
+.ct-theme .table.table-conversations th {
+    border-bottom: 1px solid var(--ct-border) !important;
+    color: var(--ct-text-soft);
+    font-size: 13px;
+    font-weight: var(--ct-weight-medium);
+    padding-bottom: 11px;
+    padding-top: 12px;
+}
+
+.ct-theme .table-conversations th a,
+.ct-theme .table-conversations th a:hover,
+.ct-theme .table-conversations th a:focus,
+.ct-theme .table-conversations th span { color: var(--ct-text-soft); }
+
+/* Colour the row, never the cells: on phones FreeScout stacks the cells
+   and positions some of them on top of each other. */
+.ct-theme .table.table-conversations tbody td { border-bottom-color: var(--ct-border); }
+
+.ct-theme .table.table-conversations tbody .conv-row { background-color: var(--ct-surface); }
+
+.ct-theme .conv-row { transition: background-color .12s ease; }
+
+.ct-theme .conv-row:hover { background-color: var(--ct-hover); }
+
+/* Active (waiting for your reply) vs Pending/other (waiting for the customer):
+   active rows get a blue tint, a blue bar on the left edge and full-strength
+   text; the rest stay white with softer text. */
+.ct-theme .table.table-conversations tbody .conv-active { background-color: var(--ct-row-active); }
+.ct-theme .table.table-conversations tbody .conv-active:hover { background-color: var(--ct-row-active-hover); }
+
+.ct-theme .table-conversations .conv-fader { display: none; }
+
+.ct-theme .table-conversations td a,
+.ct-theme .table-conversations td.conv-customer a,
+.ct-theme .table-conversations td.conv-subject a { color: var(--ct-text); }
+
+.ct-theme .table-conversations .conv-active td { font-weight: var(--ct-weight-body); }
+
+.ct-theme .conv-customer-name {
+    font-size: 15px;
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .table-conversations td.conv-subject p:first-of-type {
+    font-size: 15px;
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .table-conversations .conv-row:not(.conv-active) .conv-customer-name,
+.ct-theme .table-conversations .conv-row:not(.conv-active) td.conv-subject p:first-of-type {
+    color: var(--ct-text-soft);
+    font-weight: var(--ct-weight-body);
+}
+
+.ct-theme .table-conversations .conv-active .conv-customer-name { font-weight: var(--ct-weight-strong); }
+
+.ct-theme .table-conversations .conv-active td.conv-subject p:first-of-type {
+    font-weight: var(--ct-weight-strong);
+}
+
+.ct-theme .conv-email,
+.ct-theme .table-conversations td .conv-preview {
+    color: var(--ct-text-muted);
+    font-size: 14px;
+}
+
+.ct-theme .conv-counter {
+    background-color: var(--ct-hover);
+    border: 0;
+    border-radius: 999px;
+    color: var(--ct-text-soft);
+    font-size: 11.5px;
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .table-conversations .conv-number a {
+    color: var(--ct-text-muted);
+    font-family: var(--ct-font-mono);
+    font-size: 13px;
+}
+
+.ct-theme .table-conversations .conv-number a i { font-style: normal; }
+
+.ct-theme .table-conversations .conv-date a {
+    color: var(--ct-text-muted);
+    font-size: 14px;
+}
+
+.ct-theme .conv-active .conv-date a {
+    background-color: transparent;
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-strong);
+}
+
+/* Stars */
+.ct-theme .table-conversations .conv-star { color: var(--ct-text-muted); }
+.ct-theme .table-conversations .conv-star.glyphicon-star { color: #f59e0b; }
+
+/* Initials avatars (added by the script) */
+.ct-theme .ct-avatar {
+    align-items: center;
+    border-radius: 50%;
+    display: none;
+    flex: 0 0 36px;
+    font-size: 12px;
+    font-weight: var(--ct-weight-medium);
+    height: 36px;
+    justify-content: center;
+    letter-spacing: 0.02em;
+    width: 36px;
+}
+
+.ct-theme .ct-avatar.c0 { background: #eef0f4; color: #4b5563; }
+.ct-theme .ct-avatar.c1 { background: #e6ecfd; color: #1e3a8a; }
+.ct-theme .ct-avatar.c2 { background: #fdeee3; color: #9a3412; }
+.ct-theme .ct-avatar.c3 { background: #e5f5ec; color: #166534; }
+.ct-theme .ct-avatar.c4 { background: #f2eafd; color: #6b21a8; }
+.ct-theme .ct-avatar.c5 { background: #fdf6dc; color: #854d0e; }
+
+/* Totals row */
+.ct-theme .table-conversations tfoot td {
+    background-color: var(--ct-surface-alt);
+    border-top: 1px solid var(--ct-border);
+    color: var(--ct-text-muted);
+    font-size: 13.5px;
+}
+
+.ct-theme .table-conversations tfoot strong { font-weight: var(--ct-weight-body); }
+
+.ct-theme .table-conversations .table-pager,
+.ct-theme .table-conversations .conv-nav { font-family: var(--ct-font-mono); font-size: 13px; }
+
+/* Desktop only: padded page with the list as a rounded card.
+   (Below 1000px FreeScout switches to its stacked mobile list, left as is.) */
+@media (min-width: 1001px) {
+    .ct-theme .content-2col:not(:has(#conv-layout)) { padding: 28px 30px 32px; }
+
+    .ct-theme .ct-page-head { display: flex; }
+
+    /* FreeScout pins the bulk-actions bar to the right edge when you scroll,
+       sized to the content's inner width; offset it by our right padding so
+       it stays centred over the list. */
+    .ct-theme #conversations-bulk-actions.affix { right: 30px; }
+
+    /* Room for the avatar plus a full name */
+    .ct-theme .table-conversations col.conv-customer,
+    .ct-theme .table-conversations th.conv-customer { width: 260px; }
+
+    .ct-theme .content-2col .table-conversations {
+        background: var(--ct-surface);
+        border: 1px solid var(--ct-border);
+        border-collapse: separate;
+        border-radius: var(--ct-radius-lg);
+        border-spacing: 0;
+        box-shadow: var(--ct-shadow-sm);
+    }
+
+    .ct-theme .content-2col .table-conversations thead tr:first-child th:first-child { border-top-left-radius: var(--ct-radius-lg); }
+    .ct-theme .content-2col .table-conversations thead tr:first-child th:last-child { border-top-right-radius: var(--ct-radius-lg); }
+    .ct-theme .content-2col .table-conversations tfoot tr:last-child td:first-child { border-bottom-left-radius: var(--ct-radius-lg); }
+    .ct-theme .content-2col .table-conversations tfoot tr:last-child td:last-child { border-bottom-right-radius: var(--ct-radius-lg); }
+
+    .ct-theme .content-2col .table-conversations tbody tr:last-child td { border-bottom: 0; }
+
+    .ct-theme .table-conversations td.conv-customer a {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+    }
+
+    .ct-theme .table-conversations td.conv-customer .ct-avatar { display: inline-flex; }
+
+    .ct-theme .ct-customer-text {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .ct-theme .table-conversations td.conv-customer a,
+    .ct-theme .table-conversations td.conv-subject a { padding-bottom: 16px; padding-top: 16px; }
+
+    .ct-theme .table-conversations .conv-date { text-align: right; }
+
+    /* The bar on the left edge of active rows (desktop table only: on phones
+       FreeScout stacks the cells, so the tint and text carry it there). */
+    .ct-theme .table-conversations tbody .conv-active > td:first-child {
+        box-shadow: inset 3px 0 0 var(--ct-row-active-bar);
+    }
+    .ct-theme .table-conversations .conv-date a { padding-right: 20px; }
+}
+
+/* Empty folder message */
+.ct-theme .empty-content,
+.ct-theme .empty-content .icon { color: var(--ct-text-muted); }
+
+/* =================================================================
+   Conversation view
+   ================================================================= */
+
+.ct-theme #conv-layout { background-color: var(--ct-surface); }
+
+.ct-theme #conv-toolbar {
+    background-color: var(--ct-surface);
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-theme #conv-list-open,
+.ct-theme #conv-list-col-toggle {
+    background-color: var(--ct-surface-alt);
+    border-right: 1px solid var(--ct-border);
+}
+
+.ct-theme #conv-list-open:hover { background-color: var(--ct-hover); }
+
+.ct-theme #conv-list-col-header {
+    background-color: var(--ct-surface);
+    border-bottom: 1px solid var(--ct-border);
+    color: var(--ct-text);
+}
+
+/* The conversation list beside an open conversation (FreeScout's ".chats"
+   list, which shares the folder menu's class). It keeps FreeScout's own
+   layout; only colours and type follow the theme. */
+.ct-theme #conv-list-2col {
+    background-color: var(--ct-surface);
+    border-bottom-color: var(--ct-border);
+    border-left-color: var(--ct-border);
+}
+
+.ct-theme #conv-list-col.loaded { background-color: var(--ct-surface); }
+
+.ct-theme #conv-list-col-toggle {
+    border-bottom-color: var(--ct-border);
+    border-left-color: var(--ct-border);
+    color: var(--ct-icon);
+}
+
+.ct-theme #conv-list-col-toggle:hover,
+.ct-theme #conv-list-col-toggle:focus { color: var(--ct-text); }
+
+.ct-theme .chats li { border-bottom-color: var(--ct-border); }
+.ct-theme .chats.sidebar-menu > li:hover { background-color: var(--ct-hover); }
+.ct-theme .chats li.new {
+    background-color: var(--ct-row-active);
+    box-shadow: inset 3px 0 0 var(--ct-row-active-bar);
+}
+
+.ct-theme .chats.sidebar-menu > li > a,
+.ct-theme .chats.sidebar-menu > li > a:hover,
+.ct-theme .chats.sidebar-menu > li > a:focus { color: var(--ct-text); }
+
+.ct-theme .chats .folder-name { font-weight: var(--ct-weight-medium); }
+.ct-theme .chats .active-count { color: var(--ct-text-muted); }
+.ct-theme .chats .chat-preview { color: var(--ct-text-soft); }
+.ct-theme .chats .conv-list-preview { color: var(--ct-text-muted); }
+
+.ct-theme .chats.sidebar-menu > li.active,
+.ct-theme .chats.sidebar-menu > li.active:hover { background-color: var(--ct-accent-soft); }
+
+.ct-theme .chats.sidebar-menu .active a,
+.ct-theme .chats.sidebar-menu .active .glyphicon {
+    background-color: transparent;
+    color: var(--ct-accent-text) !important;
+}
+
+.ct-theme .chats.sidebar-menu .active .folder-name { font-weight: var(--ct-weight-strong); }
+.ct-theme .chats.sidebar-menu .active .conv-list-preview { font-weight: var(--ct-weight-body); }
+.ct-theme .chats.sidebar-menu .active .chat-preview,
+.ct-theme .chats.sidebar-menu .active .active-count,
+.ct-theme .chats.sidebar-menu .active .conv-list-preview { color: var(--ct-accent-text); }
+
+.ct-theme .chats-load-more { background-color: var(--ct-surface); }
+
+.ct-theme .conv-actions .conv-action,
+.ct-theme #conv-toolbar .conv-action .glyphicon { color: var(--ct-icon); }
+
+.ct-theme .conv-actions .conv-action:hover { color: var(--ct-link); }
+
+/* The reply icon is already drawn facing left; FreeScout mirrors its own one */
+.ct-theme .conv-reply.glyphicon { transform: none; }
+
+.ct-theme .conv-next-prev a,
+.ct-theme .customer-trigger > a { color: var(--ct-icon); }
+
+.ct-theme .conv-next-prev a:hover,
+.ct-theme .customer-trigger > a:hover { color: var(--ct-link); }
+
+.ct-theme #conv-status .btn-success,
+.ct-theme #conv-status .btn-success.btn-light {
+    background-color: var(--ct-success-soft);
+    border-color: rgba(21, 128, 61, 0.25);
+    box-shadow: none;
+    color: var(--ct-success);
+}
+
+.ct-theme #conv-status .btn-success:hover,
+.ct-theme #conv-status .btn-success.btn-light:hover { background-color: #dcf0e3; }
+
+.ct-theme #conv-subject { border-bottom: 1px solid var(--ct-border); }
+
+.ct-theme .conv-subjtext,
+.ct-theme .conv-subjtext span {
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-strong);
+    letter-spacing: -0.015em;
+}
+
+.ct-theme #conv-layout-main { background-color: var(--ct-surface); }
+
+.ct-theme .thread {
+    background-color: var(--ct-surface);
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-theme .thread-type-message { background-color: var(--ct-reply-bg); }
+
+.ct-theme .thread-type-note {
+    background-color: var(--ct-note-bg);
+    border-left: 0 !important;
+    box-shadow: inset 3px 0 0 var(--ct-note-border);
+}
+
+.ct-theme .thread-person,
+.ct-theme .thread-person strong {
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-medium);
+}
+
+.ct-theme .thread-type-message .thread-person,
+.ct-theme .thread-type-draft .thread-person { color: var(--ct-accent-text); }
+
+.ct-theme .thread-info,
+.ct-theme .thread-date,
+.ct-theme .thread-recipients,
+.ct-theme .thread-info a { color: var(--ct-text-muted); }
+
+.ct-theme .thread-content {
+    color: var(--ct-text-soft);
+    line-height: 1.6;
+}
+
+.ct-theme .thread-attachments a { color: var(--ct-link); }
+
+.ct-theme .thread-photo img,
+.ct-theme .thread-photo .photo,
+.ct-theme .person-photo,
+.ct-theme .customer-photo { border-radius: 50%; }
+
+.ct-theme .conv-reply-block {
+    background-color: var(--ct-surface);
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-theme .note-editor.note-frame {
+    border-color: var(--ct-border-strong);
+    border-radius: var(--ct-radius);
+}
+
+.ct-theme .note-toolbar {
+    background-color: var(--ct-surface-alt);
+    border-bottom-color: var(--ct-border);
+}
+
+.ct-theme #conv-layout-customer {
+    background-color: var(--ct-surface);
+    border-left: 1px solid var(--ct-border);
+}
+
+.ct-theme .conv-customer-header { background-color: transparent; }
+
+.ct-theme .customer-name {
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-strong);
+}
+
+.ct-theme .customer-contacts,
+.ct-theme .customer-contacts a { color: var(--ct-text-soft); }
+
+.ct-theme .customer-contacts .contact-main,
+.ct-theme .customer-contacts .contact-main:hover,
+.ct-theme .customer-trigger a:hover,
+.ct-theme .customer-trigger a:focus { color: var(--ct-link); }
+
+/* =================================================================
+   Dashboard
+   ================================================================= */
+
+.ct-theme .dash-card {
+    background-color: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+    border-radius: var(--ct-radius-lg);
+    box-shadow: var(--ct-shadow-sm);
+    transition: box-shadow .15s ease;
+}
+
+.ct-theme .dash-card:hover { box-shadow: var(--ct-shadow-pop); }
+
+.ct-theme .dash-card-content {
+    background-color: transparent;
+    border-top-left-radius: var(--ct-radius-lg);
+    border-top-right-radius: var(--ct-radius-lg);
+}
+
+.ct-theme .dash-card h3,
+.ct-theme .dash-card h3 a,
+.ct-theme .dash-card-content h3 a {
+    background-color: transparent;
+    color: var(--ct-text);
+    font-weight: var(--ct-weight-strong);
+}
+
+.ct-theme .dash-card-link {
+    background-color: transparent;
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-theme .dash-card-footer {
+    background-color: transparent;
+    border-bottom-left-radius: var(--ct-radius-lg);
+    border-bottom-right-radius: var(--ct-radius-lg);
+}
+
+.ct-theme .dash-card.dash-card-inactive,
+.ct-theme .dash-card.dash-card-inactive .dash-card-content { background-color: var(--ct-surface-alt); }
+
+.ct-theme .dash-card-list-item { border-color: var(--ct-border); }
+.ct-theme .dash-card-list-item:hover { background-color: var(--ct-hover); }
+
+.ct-theme .dash-card .btn-trans {
+    background-color: var(--ct-surface);
+    border-color: var(--ct-border);
+}
+
+.ct-theme .dash-card .btn-trans:hover { background-color: var(--ct-hover); }
+
+/* =================================================================
+   Phones
+   ================================================================= */
+
+@media (max-width: 767px) {
+    .ct-theme .navbar-default .navbar-collapse { border-color: var(--ct-border); }
+
+    .ct-theme .navbar-default .navbar-nav > li > a { margin: 2px 8px; }
+
+    .ct-theme .navbar-default .navbar-nav .open .dropdown-menu > li > a { color: var(--ct-text-soft); }
+
+    .ct-theme .dropdown-menu { box-shadow: none; }
+
+    .ct-theme .ct-brand-name { font-size: 15px; }
+}

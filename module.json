@@ -1,0 +1,20 @@
+{
+    "name": "Clearview Theme",
+    "alias": "clearviewtheme",
+    "description": "A clean, modern look for FreeScout, with an optional dark mode. Add ?notheme=1 to any URL to switch it off in your browser; ?notheme=0 switches it back on.",
+    "version": "1.0.0",
+    "detailsUrl": "",
+    "author": "Swift Dev Works",
+    "authorUrl": "https://swiftdevworks.co.uk",
+    "requiredAppVersion": "1.8.0",
+    "license": "AGPL-3.0",
+    "keywords": ["theme", "dark mode", "ui", "css"],
+    "active": 0,
+    "order": 0,
+    "providers": [
+        "Modules\\ClearviewTheme\\Providers\\ClearviewThemeServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
