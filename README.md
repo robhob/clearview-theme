@@ -46,17 +46,14 @@ behaviour are touched, and it can be switched off per browser in one click.
    unzip it into FreeScout's `Modules/` folder. The folder must be named
    exactly `Modules/ClearviewTheme` (if you use GitHub's "Download ZIP"
    button instead, rename `ClearviewTheme-main` to `ClearviewTheme`).
-2. Clear FreeScout's cache, or the module won't show up for up to an hour:
-   go to **Manage → System → Tools** and click **Clear Cache**. Or, from
-   the FreeScout folder on the server:
+2. Go to **Manage → Modules** and click **Activate** on *Clearview Theme*.
 
-       php artisan freescout:clear-cache
+To update, replace the `Modules/ClearviewTheme` folder with the new version
+and reload the page. FreeScout picks up the changed files by itself.
 
-3. Go to **Manage → Modules** and click **Activate** on *Clearview Theme*.
-4. Hard-refresh your browser (Ctrl+Shift+R / Cmd+Shift+R).
-
-To update, replace the `Modules/ClearviewTheme` folder with the new version,
-then repeat steps 2 and 4.
+If the module doesn't appear, or the old look sticks after an update, clear
+FreeScout's cache: **Manage → System → Tools → Clear Cache**, or
+`php artisan freescout:clear-cache` on the server.
 
 ## Kill switch
 
@@ -82,8 +79,7 @@ only** without touching the server:
 Colours are CSS variables at the top of `Public/css/theme.css` (light) and
 `Public/css/dark.css` (dark): accent, surfaces, text, the Active row tint
 (`--ct-row-active`, `--ct-row-active-bar`) and the text selection colour
-(`--ct-selection-bg`). After editing, clear the cache (step 2 above) and
-hard-refresh. Keep a copy of your changes, as updating the module replaces
+(`--ct-selection-bg`). After saving, reload the page. Keep a copy of your changes, as updating the module replaces
 these files.
 
 ## Removing it
