@@ -46,8 +46,9 @@ behaviour are touched, and it can be switched off per browser in one click.
    unzip it into FreeScout's `Modules/` folder. The folder must be named
    exactly `Modules/ClearviewTheme` (if you use GitHub's "Download ZIP"
    button instead, rename `ClearviewTheme-main` to `ClearviewTheme`).
-2. Clear FreeScout's cache, or the module won't show up for up to an hour.
-   From the FreeScout folder:
+2. Clear FreeScout's cache, or the module won't show up for up to an hour:
+   go to **Manage → System → Tools** and click **Clear Cache**. Or, from
+   the FreeScout folder on the server:
 
        php artisan freescout:clear-cache
 
@@ -93,8 +94,8 @@ nothing else changes.
 
 If you delete the folder while the module is still active, FreeScout's
 cached module list still points at it and FreeScout shows an error until
-that cache expires (up to an hour). The cache-clear command can't run in
-that state either. To fix it straight away, delete the contents of
+that cache expires (up to an hour). The Clear Cache button and command
+can't run in that state either. To fix it straight away, delete the contents of
 FreeScout's `storage/framework/cache/data/` folder (only that folder's
 contents), then reload. This is how FreeScout treats any module removed
 while active, not something specific to this theme.
